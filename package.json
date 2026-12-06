@@ -50,6 +50,7 @@
   "overrides": {
     "@firebase/firestore": {
       "@grpc/grpc-js": "^1.13.6"
-    }
+    },
+    "glob": "^15.0.0"
   }
 }
