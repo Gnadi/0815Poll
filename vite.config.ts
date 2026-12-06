@@ -74,20 +74,24 @@ export default defineConfig(({ isSsrBuild }) => ({
   ].filter(Boolean),
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   build: {
-    rollupOptions: {
+    // Vite 8 bundles with Rolldown, which has no object form of manualChunks.
+    // The groups keep the vendor chunks of the former config; the messaging
+    // group has the highest priority so it stays out of vendor-firebase.
+    rolldownOptions: {
       output: {
-        manualChunks: isSsrBuild
+        codeSplitting: isSsrBuild
           ? undefined
           : {
-              'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-              'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
-              'vendor-firebase-msg': ['firebase/messaging'],
-              'vendor-editor': ['@tiptap/react', '@tiptap/starter-kit'],
-              'vendor-leaflet': ['leaflet', 'react-leaflet'],
+              groups: [
+                { name: 'vendor-firebase-msg', test: /node_modules[\\/](@firebase|firebase)[\\/]messaging/, priority: 40 },
+                { name: 'vendor-firebase', test: /node_modules[\\/](@firebase|firebase)[\\/]/, priority: 30 },
+                { name: 'vendor-editor', test: /node_modules[\\/](@tiptap|prosemirror-[^\\/]+)[\\/]/, priority: 20 },
+                { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/, priority: 20 },
+              ],
             },
       },
     },

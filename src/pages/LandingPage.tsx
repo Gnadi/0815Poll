@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { Sun, Moon, BarChart2, GripVertical, Calendar, MapPin, Sliders, Target, ImageIcon, Github, Code2, Eye, Layers, ExternalLink, ChevronDown } from 'lucide-react'
+import { Sun, Moon, BarChart2, GripVertical, Calendar, MapPin, Sliders, Target, ImageIcon, Code2, Eye, Layers, ExternalLink, ChevronDown } from 'lucide-react'
+import { Github } from '../components/GithubIcon'
 import { useTheme } from '../contexts/ThemeContext'
 
 const BASE_URL = 'https://flexpoll.app'
