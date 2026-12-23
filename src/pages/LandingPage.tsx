@@ -11,7 +11,7 @@ const GITHUB_URL = 'https://github.com/gnadi/0815poll'
 const BLOG_URL = 'https://blog.gnadlinger.me/blog/flexpoll/'
 
 // Answers are kept to things the code actually does — anonymous voting really
-// does pass a null uid (src/pages/PollVote.tsx), the licence really is MIT.
+// does pass a null uid (src/pages/PollVote.tsx), the licence really is the AGPL.
 const FAQ = [
   {
     q: 'Do people need an account to vote?',
@@ -35,7 +35,7 @@ const FAQ = [
   },
   {
     q: 'Can I self-host it?',
-    a: 'Yes. The whole codebase is on GitHub under the MIT licence — read it, fork it, run your own instance, or send a pull request.',
+    a: 'Yes. The whole codebase is on GitHub under the AGPL-3.0 licence — read it, fork it, run your own instance, or send a pull request. If others use your changed version, you share its source with them.',
   },
 ]
 
@@ -555,7 +555,7 @@ export default function LandingPage() {
                 },
                 {
                   title: 'Open Source',
-                  body: 'MIT licensed. Full codebase on GitHub. Inspect every line, self-host, or fork it.',
+                  body: 'AGPL-3.0 licensed. Full codebase on GitHub. Inspect every line, self-host, or fork it.',
                   icon: '🔓',
                 },
                 {
@@ -678,7 +678,7 @@ export default function LandingPage() {
               rel="noopener noreferrer"
               className="hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
             >
-              MIT License
+              AGPL-3.0 License
             </a>
             <a
               href={`${GITHUB_URL}/issues`}

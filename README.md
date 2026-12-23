@@ -151,4 +151,15 @@ public/           # Static assets
 
 ## License
 
-MIT
+Copyright (C) 2026 Gnadi
+
+FlexPoll is free software under the GNU Affero General Public License, version 3
+or (at your option) any later version (`AGPL-3.0-or-later`) — see
+[LICENSE.txt](LICENSE.txt). You may use, study, change and share it, commercially too. Whoever
+passes on a changed version, or lets others use one over a network, must offer
+them its source code under the same license.
+
+Additional permission under section 7 of the AGPL: you may combine FlexPoll
+with [react-leaflet](https://react-leaflet.js.org) and `@react-leaflet/core`
+(Hippocratic License 2.1, whose terms the AGPL would otherwise not allow in one
+work), and convey the result. The source you offer for it includes theirs.
